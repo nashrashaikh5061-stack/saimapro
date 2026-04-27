@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Delight</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f8f5f2;
+}
+
+/* Navbar */
+.navbar {
+    background: #6b4f4f;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+}
+
+.navbar a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+/* Hero */
+.hero {
+    text-align: center;
+    padding: 50px;
+    background: #d9c5b2;
+}
+
+/* Menu */
+.menu {
+    padding: 20px;
+}
+
+.menu-item {
+    background: white;
+    padding: 15px;
+    margin: 10px;
+    border-radius: 8px;
+}
+
+/* Cart */
+.cart {
+    position: fixed;
+    right: 10px;
+    top: 70px;
+    background: white;
+    padding: 15px;
+    border: 2px solid #6b4f4f;
+    border-radius: 10px;
+    width: 200px;
+}
+
+/* Contact */
+.contact {
+    background: #6b4f4f;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+</style>
+
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div><strong>Cafe Delight</strong></div>
+    <div>
+        <a href="#">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Contact</a>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<div class="hero">
+    <h1>Welcome to Our Cafe ☕</h1>
+    <p>Fresh Coffee & Delicious Snacks</p>
+</div>
+
+<!-- Menu -->
+<div class="menu" id="menu">
+    <h2>Menu</h2>
+
+    <div class="menu-item">
+        Coffee - ₹120
+        <button onclick="addToCart('Coffee',120)">Add</button>
+    </div>
+
+    <div class="menu-item">
+        Sandwich - ₹150
+        <button onclick="addToCart('Sandwich',150)">Add</button>
+    </div>
+
+    <div class="menu-item">
+        Cake - ₹200
+        <button onclick="addToCart('Cake',200)">Add</button>
+    </div>
+
+</div>
+
+<!-- Cart -->
+<div class="cart">
+    <h3>Cart</h3>
+    <ul id="cart-items"></ul>
+    <p>Total: ₹<span id="total">0</span></p>
+</div>
+
+<!-- Contact -->
+<div class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>📞 +91 9876543210</p>
+    <p>📍 Your Cafe Address</p>
+</div>
+
+<script>
+let total = 0;
+
+function addToCart(item, price) {
+    let cart = document.getElementById("cart-items");
+    let li = document.createElement("li");
+    li.textContent = item + " - ₹" + price;
+    cart.appendChild(li);
+
+    total += price;
+    document.getElementById("total").textContent = total;
+}
+</script>
+
+</body>
+</html>
